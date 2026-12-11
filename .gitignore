@@ -12,7 +12,19 @@ bin-release/
 *.air
 *.ipa
 *.apk
-
+.env
+.env.*
+!.env.example
+node_modules/
+venv/
+.venv/
+__pycache__/
+logs/
+*.log
+*.pem
+*.key
+wallet/
+uploads/
 # Project files, i.e. `.project`, `.actionScriptProperties` and `.flexProperties`
 # should NOT be excluded as they contain compiler settings and other important
 # information for Eclipse / Flash Builder.
