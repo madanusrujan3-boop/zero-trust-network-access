@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Access Denied</title>
+</head>
+<body style="font-family:Arial; background:#1a0000; color:white; padding:60px; text-align:center;">
+  <h1 style="color:#e74c3c; font-size:48px;">Access Denied</h1>
+  <p style="font-size:18px;">Zero trust policy blocked this request.</p>
+
+  <div style="background:#2d0000; padding:30px; border-radius:12px; margin:30px auto; max-width:560px; border:2px solid #e74c3c;">
+    <p>User: <strong>{{ email }}</strong></p>
+    <p>Role: <strong>{{ role|replace('_', ' ')|title }}</strong></p>
+    <p>Requested Resource: <strong>{{ resource }}</strong></p>
+    <p style="color:#ffb3b3; margin-top:20px;">This segment is restricted to authorized engineering graduate project roles only.</p>
+  </div>
+
+  <a href="/dashboard">
+    <button style="padding:12px 28px; background:#333; color:white; border:none; border-radius:6px; cursor:pointer;">
+      Return to Dashboard
+    </button>
+  </a>
+</body>
+</html>

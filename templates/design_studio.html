@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>{{ resource.label }}</title>
+</head>
+<body style="font-family:Arial; background:#0a1628; color:white; padding:60px; text-align:center;">
+  <h1 style="color:{{ resource.accent }};">{{ resource.label }}</h1>
+  <p>Welcome, {{ name }}. Access granted to engineering design and development tools.</p>
+
+  <div style="background:#112240; padding:30px; border-radius:12px; margin:30px auto; max-width:560px; border:1px solid {{ resource.accent }};">
+    <p><strong>System Status:</strong> ONLINE</p>
+    <p><strong>Segment:</strong> {{ resource.segment }}</p>
+    <p><strong>Use Case:</strong> CAD modelling, source control, simulation, and build tasks.</p>
+  </div>
+
+  <a href="/dashboard">
+    <button style="padding:10px 24px; background:#333; color:white; border:none; border-radius:6px; cursor:pointer;">
+      Back
+    </button>
+  </a>
+</body>
+</html>

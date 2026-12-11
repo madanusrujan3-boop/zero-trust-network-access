@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Engineering Graduate Dashboard</title>
+</head>
+<body style="font-family:Arial; background:#08111f; color:white; padding:40px;">
+  <h2>Engineering Graduate Project Dashboard</h2>
+
+  <p>Welcome, <strong>{{ name }}</strong> ({{ email }})</p>
+
+  <p>
+    Active role:
+    <span style="background:#00c6ff; color:#000; padding:4px 12px; border-radius:20px;">
+      {{ roles[0]|replace('_', ' ')|title if roles else 'Unknown' }}
+    </span>
+  </p>
+
+  <p style="max-width:780px; color:#c7d5e0;">
+    This portal demonstrates zero trust access control for engineering graduate projects with role-based access to segmented academic resources.
+  </p>
+
+  <hr style="border-color:#243246; margin:30px 0;">
+
+  <h3>Project Resources</h3>
+
+  <div style="display:flex; gap:20px; flex-wrap:wrap; margin-top:20px;">
+    {% for card in resource_cards %}
+      <div style="background:#101b2d; padding:20px; border-radius:12px; width:260px; border:1px solid #243246;">
+        <h4 style="color:{{ card.accent }};">{{ card.label }}</h4>
+        <p style="color:#d3deea;">{{ card.summary }}</p>
+        <p style="color:#9eb3c7;">{{ card.segment }}</p>
+        <p>
+          Status:
+          {% if card.allowed %}
+            <span style="color:#2ecc71;"><strong>Access Allowed</strong></span>
+          {% else %}
+            <span style="color:#e74c3c;"><strong>Access Restricted</strong></span>
+          {% endif %}
+        </p>
+        <a href="{{ card.path }}">
+          <button style="margin-top:10px; padding:10px 20px; background:{{ card.accent }}; color:#08111f; border:none; border-radius:6px; cursor:pointer; font-weight:bold;">
+            {{ card.button }}
+          </button>
+        </a>
+      </div>
+    {% endfor %}
+  </div>
+
+  {% if logs %}
+    <hr style="border-color:#243246; margin:30px 0;">
+    <h3>Recent Audit Logs</h3>
+    <div style="background:#101b2d; padding:20px; border-radius:8px; text-align:left; font-family:monospace; font-size:13px;">
+      {% for log in logs %}
+        <div style="color:#9df7c6; margin:4px 0;">{{ log }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <br><br>
+
+  {% if is_admin %}
+    <a href="/logs">
+      <button style="margin:8px; padding:10px 20px; background:#243246; color:white; border:none; border-radius:6px; cursor:pointer;">
+        View Logs (Admin)
+      </button>
+    </a>
+  {% endif %}
+
+  <a href="/logout">
+    <button style="margin:8px; padding:10px 20px; background:#c0392b; color:white; border:none; border-radius:6px; cursor:pointer;">
+      Logout
+    </button>
+  </a>
+</body>
+</html>
